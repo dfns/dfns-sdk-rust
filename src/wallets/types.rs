@@ -220,6 +220,44 @@ pub struct ActivateWalletResponse {
     pub details: Option<std::collections::HashMap<String, serde_json::Value>>,
 }
 
+/// Batch Get Wallet Assets
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct BatchGetWalletAssetsRequest {
+    #[serde(rename = "walletIds", default, skip_serializing_if = "Option::is_none")]
+    pub wallet_ids: Option<Vec<String>>,
+    #[serde(rename = "assets", default, skip_serializing_if = "Option::is_none")]
+    pub assets: Option<String>,
+    #[serde(rename = "tokens", default, skip_serializing_if = "Option::is_none")]
+    pub tokens: Option<Vec<serde_json::Value>>,
+    #[serde(
+        rename = "includeTotals",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub include_totals: Option<bool>,
+    #[serde(
+        rename = "paginationToken",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pagination_token: Option<String>,
+}
+
+/// Batch Get Wallet Assets
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct BatchGetWalletAssetsResponse {
+    #[serde(rename = "items")]
+    pub items: Vec<serde_json::Value>,
+    #[serde(rename = "totals", default, skip_serializing_if = "Option::is_none")]
+    pub totals: Option<Vec<serde_json::Value>>,
+    #[serde(
+        rename = "nextPageToken",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub next_page_token: Option<String>,
+}
+
 /// List Bulk Wallet Jobs
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct ListBulkWalletJobsResponse {

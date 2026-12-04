@@ -102,31 +102,6 @@ impl AuthClient {
             .await
     }
 
-    /// <Warning>
-    ///   Applications are deprecated and will be removed in a future release. See details [here](https://docs.dfns.co/deprecation/applications-deprecation).
-    ///   </Warning>
-    #[deprecated(note = "This endpoint is deprecated.")]
-    pub async fn list_applications(&self) -> Result<ListApplicationsResponse, crate::error::Error> {
-        let path = String::from("/auth/apps");
-        self.client
-            .request::<ListApplicationsResponse>(reqwest::Method::GET, &path, None, false)
-            .await
-    }
-
-    /// <Warning>
-    ///   Applications are deprecated and will be removed in a future release. See details [here](https://docs.dfns.co/deprecation/applications-deprecation).
-    ///   </Warning>
-    #[deprecated(note = "This endpoint is deprecated.")]
-    pub async fn get_application(
-        &self,
-        app_id: String,
-    ) -> Result<GetApplicationResponse, crate::error::Error> {
-        let path = format!("/auth/apps/{}", urlencoding::encode(&app_id));
-        self.client
-            .request::<GetApplicationResponse>(reqwest::Method::GET, &path, None, false)
-            .await
-    }
-
     /// List all credentials for a user.
     pub async fn list_credentials(&self) -> Result<ListCredentialsResponse, crate::error::Error> {
         let path = String::from("/auth/credentials");
