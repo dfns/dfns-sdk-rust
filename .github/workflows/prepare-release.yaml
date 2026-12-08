@@ -5,9 +5,9 @@ name: Prepare Release
 # crate (never lower than Cargo.toml on main). After the PR is merged, tag the merge commit
 # X.Y.Z (signed) to publish.
 #
-# Setup: the dfns-sdk-semver GitHub App (Contents and Pull requests: read and write) opens the PR,
-# so its CI runs. Its credentials live in the `sdk-semver` environment, restricted to main:
-# variable SEMVER_APP_CLIENT_ID and secret SEMVER_APP_PRIVATE_KEY.
+# Setup: the dfns-sdk-automation GitHub App (Contents and Pull requests: read and write) opens the PR,
+# so its CI runs. Its credentials live in the `sdk-automation` environment, restricted to main:
+# variable SDK_APP_CLIENT_ID and secret SDK_APP_PRIVATE_KEY.
 
 on:
   workflow_dispatch:
@@ -33,10 +33,10 @@ jobs:
     timeout-minutes: 30
     runs-on: ubuntu-latest
     environment:
-      name: sdk-semver
+      name: sdk-automation
       deployment: false
     permissions:
-      contents: read # the branch, commit and PR are made with the dfns-sdk-semver app's token
+      contents: read # the branch, commit and PR are made with the dfns-sdk-automation app's token
 
     steps:
       - name: Checkout code
@@ -94,12 +94,14 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           echo "### Release \`$version\` ($mode; \`cargo-semver-checks\` requires \`$required\` over \`$published\`)" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Generate the dfns-sdk-semver app token
+      - name: Generate the dfns-sdk-automation app token
         id: app-token
         uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
         with:
-          client-id: ${{ vars.SEMVER_APP_CLIENT_ID }}
-          private-key: ${{ secrets.SEMVER_APP_PRIVATE_KEY }}
+          client-id: ${{ vars.SDK_APP_CLIENT_ID }}
+          private-key: ${{ secrets.SDK_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
 
       - name: Open the release PR
         env:

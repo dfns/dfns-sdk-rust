@@ -2,7 +2,7 @@
 # Usage: open-release-pr.sh <report-file>
 # Opens the release PR "chore(release): VERSION": creates the branch release/VERSION at BASE_SHA,
 # commits the version in Cargo.toml and Cargo.lock, and opens the PR into main. GH_TOKEN is the
-# dfns-sdk-semver app's token, so the branch, the commit (Verified) and the PR are the app's, and
+# dfns-sdk-automation app's token, so the branch, the commit (Verified) and the PR are the app's, and
 # the PR's CI runs.
 # Env: GH_TOKEN, REPO, BASE_SHA (main), VERSION, PUBLISHED, REQUIRED (what cargo-semver-checks requires),
 #      MODE (computed|forced). Run from a checkout of BASE_SHA.
