@@ -140,15 +140,6 @@ pub struct DeleteWebhookResponse {
     pub deleted: String,
 }
 
-/// Ping Webhook
-#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
-pub struct PingWebhookResponse {
-    #[serde(rename = "status")]
-    pub status: String,
-    #[serde(rename = "error", default, skip_serializing_if = "Option::is_none")]
-    pub error: Option<String>,
-}
-
 /// Get Webhook Event
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct GetWebhookEventResponse {
@@ -200,4 +191,13 @@ pub struct ListWebhookEventsQuery {
         skip_serializing_if = "Option::is_none"
     )]
     pub pagination_token: Option<String>,
+}
+
+/// Ping Webhook
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct PingWebhookResponse {
+    #[serde(rename = "status")]
+    pub status: String,
+    #[serde(rename = "error", default, skip_serializing_if = "Option::is_none")]
+    pub error: Option<String>,
 }
