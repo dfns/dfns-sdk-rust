@@ -144,6 +144,26 @@ impl DelegatedWalletsClient {
             .await
     }
 
+    /// Returns the stored balances of your organization's wallets: the wallets you name in `walletIds`, up to 1,000 a call, or without `walletIds` every active wallet, page by page.
+    ///
+    /// **Items.** An item carries the wallet's `walletId`, `network` and `assets`, in the order of `walletIds`, or oldest wallet first without it. Wallets that belong to a vault are included. An id is left out when no wallet of your organization has it, when the wallet is archived, or when the wallet was created in the last few seconds, so match items by `walletId`, never by position.
+    ///
+    pub async fn batch_get_wallet_assets(
+        &self,
+        body: BatchGetWalletAssetsRequest,
+    ) -> Result<BatchGetWalletAssetsResponse, crate::error::Error> {
+        let path = String::from("/wallets/assets/batch-get");
+        let body = serde_json::to_value(&body)?;
+        self.client
+            .request::<BatchGetWalletAssetsResponse>(
+                reqwest::Method::POST,
+                &path,
+                Some(&body),
+                false,
+            )
+            .await
+    }
+
     /// List the org bulk wallet creation jobs, most recent first, with progress and status.
     pub async fn list_bulk_wallet_jobs(
         &self,

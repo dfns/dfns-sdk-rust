@@ -91,17 +91,6 @@ impl WebhooksClient {
             .await
     }
 
-    /// This endpoint is meant for webhook setup and troubleshooting. Calling the endpoint will trigger a fake test event that will be pushed to the webhook URL. The fake event will not be saved and not appear in further requests to Webhook Events.
-    pub async fn ping_webhook(
-        &self,
-        webhook_id: String,
-    ) -> Result<PingWebhookResponse, crate::error::Error> {
-        let path = format!("/webhooks/{}/ping", urlencoding::encode(&webhook_id));
-        self.client
-            .request::<PingWebhookResponse>(reqwest::Method::POST, &path, None, true)
-            .await
-    }
-
     /// Retrieve a specific webhook event details by its ID.
     ///   
     /// <Warning>
@@ -158,6 +147,17 @@ impl WebhooksClient {
         }
         self.client
             .request::<ListWebhookEventsResponse>(reqwest::Method::GET, &path, None, false)
+            .await
+    }
+
+    /// This endpoint is meant for webhook setup and troubleshooting. Calling the endpoint will trigger a fake test event that will be pushed to the webhook URL. The fake event will not be saved and not appear in further requests to Webhook Events.
+    pub async fn ping_webhook(
+        &self,
+        webhook_id: String,
+    ) -> Result<PingWebhookResponse, crate::error::Error> {
+        let path = format!("/webhooks/{}/ping", urlencoding::encode(&webhook_id));
+        self.client
+            .request::<PingWebhookResponse>(reqwest::Method::POST, &path, None, true)
             .await
     }
 }

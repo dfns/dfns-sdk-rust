@@ -48,8 +48,6 @@ pub struct CreateUserActionChallengeResponse {
     pub challenge: String,
     #[serde(rename = "challengeIdentifier")]
     pub challenge_identifier: String,
-    #[serde(rename = "rp", default, skip_serializing_if = "Option::is_none")]
-    pub rp: Option<serde_json::Value>,
     #[serde(rename = "supportedCredentialKinds")]
     pub supported_credential_kinds: Vec<serde_json::Value>,
     #[serde(rename = "userVerification")]
@@ -98,44 +96,6 @@ pub struct GetAuditLogResponse {
     pub response_error: serde_json::Value,
     #[serde(rename = "firstFactorCredential")]
     pub first_factor_credential: serde_json::Value,
-}
-
-/// List Applications
-#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
-pub struct ListApplicationsResponse {
-    #[serde(rename = "items")]
-    pub items: Vec<serde_json::Value>,
-}
-
-/// Get Application
-#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
-pub struct GetApplicationResponse {
-    #[serde(rename = "appId")]
-    pub app_id: String,
-    #[serde(rename = "kind")]
-    pub kind: String,
-    #[serde(rename = "orgId")]
-    pub org_id: String,
-    #[serde(
-        rename = "expectedRpId",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub expected_rp_id: Option<String>,
-    #[serde(rename = "name")]
-    pub name: String,
-    #[serde(rename = "isActive")]
-    pub is_active: bool,
-    #[serde(
-        rename = "expectedOrigin",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub expected_origin: Option<String>,
-    #[serde(rename = "permissionAssignments")]
-    pub permission_assignments: Vec<serde_json::Value>,
-    #[serde(rename = "accessTokens")]
-    pub access_tokens: Vec<crate::types::PersonalAccessToken>,
 }
 
 /// List Credentials
@@ -281,8 +241,6 @@ pub struct CreateLoginChallengeResponse {
     pub challenge: String,
     #[serde(rename = "challengeIdentifier")]
     pub challenge_identifier: String,
-    #[serde(rename = "rp", default, skip_serializing_if = "Option::is_none")]
-    pub rp: Option<serde_json::Value>,
     #[serde(rename = "supportedCredentialKinds")]
     pub supported_credential_kinds: Vec<serde_json::Value>,
     #[serde(rename = "userVerification")]
@@ -563,8 +521,6 @@ pub struct CreatePersonalAccessTokenResponse {
     pub kind: String,
     #[serde(rename = "linkedUserId")]
     pub linked_user_id: String,
-    #[serde(rename = "linkedAppId")]
-    pub linked_app_id: String,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "orgId")]
@@ -596,8 +552,6 @@ pub struct GetPersonalAccessTokenResponse {
     pub kind: String,
     #[serde(rename = "linkedUserId")]
     pub linked_user_id: String,
-    #[serde(rename = "linkedAppId")]
-    pub linked_app_id: String,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "orgId")]
@@ -642,8 +596,6 @@ pub struct UpdatePersonalAccessTokenResponse {
     pub kind: String,
     #[serde(rename = "linkedUserId")]
     pub linked_user_id: String,
-    #[serde(rename = "linkedAppId")]
-    pub linked_app_id: String,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "orgId")]
@@ -675,8 +627,6 @@ pub struct DeletePersonalAccessTokenResponse {
     pub kind: String,
     #[serde(rename = "linkedUserId")]
     pub linked_user_id: String,
-    #[serde(rename = "linkedAppId")]
-    pub linked_app_id: String,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "orgId")]
@@ -708,8 +658,6 @@ pub struct ActivatePersonalAccessTokenResponse {
     pub kind: String,
     #[serde(rename = "linkedUserId")]
     pub linked_user_id: String,
-    #[serde(rename = "linkedAppId")]
-    pub linked_app_id: String,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "orgId")]
@@ -741,8 +689,6 @@ pub struct DeactivatePersonalAccessTokenResponse {
     pub kind: String,
     #[serde(rename = "linkedUserId")]
     pub linked_user_id: String,
-    #[serde(rename = "linkedAppId")]
-    pub linked_app_id: String,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "orgId")]
@@ -773,8 +719,6 @@ pub struct CreateDelegatedRecoveryChallengeResponse {
     pub temporary_authentication_token: String,
     #[serde(rename = "challenge")]
     pub challenge: String,
-    #[serde(rename = "rp", default, skip_serializing_if = "Option::is_none")]
-    pub rp: Option<serde_json::Value>,
     #[serde(rename = "supportedCredentialKinds")]
     pub supported_credential_kinds: serde_json::Value,
     #[serde(rename = "authenticatorSelection")]
@@ -833,8 +777,6 @@ pub struct CreateRecoveryChallengeResponse {
     pub temporary_authentication_token: String,
     #[serde(rename = "challenge")]
     pub challenge: String,
-    #[serde(rename = "rp", default, skip_serializing_if = "Option::is_none")]
-    pub rp: Option<serde_json::Value>,
     #[serde(rename = "supportedCredentialKinds")]
     pub supported_credential_kinds: serde_json::Value,
     #[serde(rename = "authenticatorSelection")]
@@ -893,8 +835,6 @@ pub struct CreateDelegatedRegistrationChallengeResponse {
     pub temporary_authentication_token: String,
     #[serde(rename = "challenge")]
     pub challenge: String,
-    #[serde(rename = "rp", default, skip_serializing_if = "Option::is_none")]
-    pub rp: Option<serde_json::Value>,
     #[serde(rename = "supportedCredentialKinds")]
     pub supported_credential_kinds: serde_json::Value,
     #[serde(rename = "authenticatorSelection")]
@@ -931,8 +871,6 @@ pub struct CreateRegistrationChallengeResponse {
     pub temporary_authentication_token: String,
     #[serde(rename = "challenge")]
     pub challenge: String,
-    #[serde(rename = "rp", default, skip_serializing_if = "Option::is_none")]
-    pub rp: Option<serde_json::Value>,
     #[serde(rename = "supportedCredentialKinds")]
     pub supported_credential_kinds: serde_json::Value,
     #[serde(rename = "authenticatorSelection")]
@@ -967,8 +905,6 @@ pub struct CreateSocialRegistrationChallengeResponse {
     pub temporary_authentication_token: String,
     #[serde(rename = "challenge")]
     pub challenge: String,
-    #[serde(rename = "rp", default, skip_serializing_if = "Option::is_none")]
-    pub rp: Option<serde_json::Value>,
     #[serde(rename = "supportedCredentialKinds")]
     pub supported_credential_kinds: serde_json::Value,
     #[serde(rename = "authenticatorSelection")]

@@ -1515,8 +1515,6 @@ pub struct ChangeRequestRequester {
     pub user_id: String,
     #[serde(rename = "tokenId", default, skip_serializing_if = "Option::is_none")]
     pub token_id: Option<String>,
-    #[serde(rename = "appId", default, skip_serializing_if = "Option::is_none")]
-    pub app_id: Option<String>,
 }
 
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
@@ -1845,6 +1843,36 @@ pub struct RecoveryKeyAttestation {
 }
 
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct PersonalAccessToken {
+    #[serde(
+        rename = "accessToken",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub access_token: Option<String>,
+    #[serde(rename = "dateCreated")]
+    pub date_created: String,
+    #[serde(rename = "credId")]
+    pub cred_id: String,
+    #[serde(rename = "isActive")]
+    pub is_active: bool,
+    #[serde(rename = "kind")]
+    pub kind: String,
+    #[serde(rename = "linkedUserId")]
+    pub linked_user_id: String,
+    #[serde(rename = "name")]
+    pub name: String,
+    #[serde(rename = "orgId")]
+    pub org_id: String,
+    #[serde(rename = "permissionAssignments")]
+    pub permission_assignments: Vec<serde_json::Value>,
+    #[serde(rename = "publicKey")]
+    pub public_key: String,
+    #[serde(rename = "tokenId")]
+    pub token_id: String,
+}
+
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct Credential {
     #[serde(rename = "kind")]
     pub kind: String,
@@ -1864,38 +1892,6 @@ pub struct Credential {
     pub relying_party_id: String,
     #[serde(rename = "origin")]
     pub origin: String,
-}
-
-#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
-pub struct PersonalAccessToken {
-    #[serde(
-        rename = "accessToken",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub access_token: Option<String>,
-    #[serde(rename = "dateCreated")]
-    pub date_created: String,
-    #[serde(rename = "credId")]
-    pub cred_id: String,
-    #[serde(rename = "isActive")]
-    pub is_active: bool,
-    #[serde(rename = "kind")]
-    pub kind: String,
-    #[serde(rename = "linkedUserId")]
-    pub linked_user_id: String,
-    #[serde(rename = "linkedAppId")]
-    pub linked_app_id: String,
-    #[serde(rename = "name")]
-    pub name: String,
-    #[serde(rename = "orgId")]
-    pub org_id: String,
-    #[serde(rename = "permissionAssignments")]
-    pub permission_assignments: Vec<serde_json::Value>,
-    #[serde(rename = "publicKey")]
-    pub public_key: String,
-    #[serde(rename = "tokenId")]
-    pub token_id: String,
 }
 
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]

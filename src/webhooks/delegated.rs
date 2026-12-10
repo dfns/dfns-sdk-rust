@@ -164,41 +164,6 @@ impl DelegatedWebhooksClient {
             .await
     }
 
-    /// Starts delegated signing for pingWebhook: returns the challenge to sign.
-    /// Pass the signed assertion to ping_webhook_complete with the same arguments.
-    pub async fn ping_webhook_init(
-        &self,
-        webhook_id: String,
-    ) -> Result<crate::signer::UserActionChallenge, crate::error::Error> {
-        let path = format!("/webhooks/{}/ping", urlencoding::encode(&webhook_id));
-        self.client
-            .create_user_action_challenge(reqwest::Method::POST, &path, None)
-            .await
-    }
-
-    /// Finishes delegated signing for pingWebhook: submits the signed challenge
-    /// and issues the request.
-    pub async fn ping_webhook_complete(
-        &self,
-        webhook_id: String,
-        challenge_identifier: String,
-        assertion: crate::signer::CredentialAssertion,
-    ) -> Result<PingWebhookResponse, crate::error::Error> {
-        let path = format!("/webhooks/{}/ping", urlencoding::encode(&webhook_id));
-        let user_action = self
-            .client
-            .complete_user_action_signing(challenge_identifier, &assertion)
-            .await?;
-        self.client
-            .request_with_user_action::<PingWebhookResponse>(
-                reqwest::Method::POST,
-                &path,
-                None,
-                &user_action,
-            )
-            .await
-    }
-
     /// Retrieve a specific webhook event details by its ID.
     ///   
     /// <Warning>
@@ -255,6 +220,41 @@ impl DelegatedWebhooksClient {
         }
         self.client
             .request::<ListWebhookEventsResponse>(reqwest::Method::GET, &path, None, false)
+            .await
+    }
+
+    /// Starts delegated signing for pingWebhook: returns the challenge to sign.
+    /// Pass the signed assertion to ping_webhook_complete with the same arguments.
+    pub async fn ping_webhook_init(
+        &self,
+        webhook_id: String,
+    ) -> Result<crate::signer::UserActionChallenge, crate::error::Error> {
+        let path = format!("/webhooks/{}/ping", urlencoding::encode(&webhook_id));
+        self.client
+            .create_user_action_challenge(reqwest::Method::POST, &path, None)
+            .await
+    }
+
+    /// Finishes delegated signing for pingWebhook: submits the signed challenge
+    /// and issues the request.
+    pub async fn ping_webhook_complete(
+        &self,
+        webhook_id: String,
+        challenge_identifier: String,
+        assertion: crate::signer::CredentialAssertion,
+    ) -> Result<PingWebhookResponse, crate::error::Error> {
+        let path = format!("/webhooks/{}/ping", urlencoding::encode(&webhook_id));
+        let user_action = self
+            .client
+            .complete_user_action_signing(challenge_identifier, &assertion)
+            .await?;
+        self.client
+            .request_with_user_action::<PingWebhookResponse>(
+                reqwest::Method::POST,
+                &path,
+                None,
+                &user_action,
+            )
             .await
     }
 }
