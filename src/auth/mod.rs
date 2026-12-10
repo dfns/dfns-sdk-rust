@@ -229,6 +229,26 @@ impl AuthClient {
             .await
     }
 
+    /// Returns the encrypted private key of a version 2 password-protected key against a proof of the password, to sign a login or a user action challenge.
+    ///
+    /// Each proof is `HMAC-SHA256(passwordVerifier, challengeIdentifier)`, where `passwordVerifier` is derived from the password and the `salt` returned in the challenge, sealed in a secrets import session (Create Secrets Import Session).
+    ///
+    pub async fn release_password_protected_key(
+        &self,
+        body: ReleasePasswordProtectedKeyRequest,
+    ) -> Result<ReleasePasswordProtectedKeyResponse, crate::error::Error> {
+        let path = String::from("/auth/credentials/ppk/release");
+        let body = serde_json::to_value(&body)?;
+        self.client
+            .request::<ReleasePasswordProtectedKeyResponse>(
+                reqwest::Method::POST,
+                &path,
+                Some(&body),
+                false,
+            )
+            .await
+    }
+
     /// Start a user login session, returning a challenge that will be used to verify the user's identity.
     ///
     /// If the user has a credential of kind `PasswordProtectedKey` a temporary one time code needs to be passed in the `loginCode` field.
@@ -429,6 +449,24 @@ impl AuthClient {
         body: SsoLoginInitRequest,
     ) -> Result<SsoLoginInitResponse, crate::error::Error> {
         self.sso_login_init(body).await
+    }
+
+    /// Starts a session to import secrets, that will be encrypted in-transit. Authentication is optional.
+    ///
+    /// With a valid access token, the session is bound to its user, and its secrets are accepted where that user sends sealed secrets, such as org or tenant settings. Without a token, or with an invalid or expired one, the session is bound to no user (`bindings.userId` is `null`).
+    ///
+    pub async fn create_secrets_import_session(
+        &self,
+    ) -> Result<CreateSecretsImportSessionResponse, crate::error::Error> {
+        let path = String::from("/auth/secrets/import-sessions");
+        self.client
+            .request::<CreateSecretsImportSessionResponse>(
+                reqwest::Method::POST,
+                &path,
+                None,
+                false,
+            )
+            .await
     }
 
     /// Only for TenantUsers - Exchanges the current user access token, for an org-bound or tenant-bound token. The user must have access to the target org / tenant. The new access token expiration won't exceed the current token's one.

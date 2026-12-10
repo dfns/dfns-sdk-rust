@@ -221,6 +221,24 @@ pub struct CreateCredentialWithCodeResponse {
     pub origin: String,
 }
 
+/// Release Password Protected Key
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct ReleasePasswordProtectedKeyRequest {
+    #[serde(rename = "challengeIdentifier")]
+    pub challenge_identifier: String,
+    #[serde(rename = "proofs")]
+    pub proofs: Vec<serde_json::Value>,
+}
+
+/// Release Password Protected Key
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct ReleasePasswordProtectedKeyResponse {
+    #[serde(rename = "credId")]
+    pub cred_id: String,
+    #[serde(rename = "encryptedPrivateKey")]
+    pub encrypted_private_key: String,
+}
+
 /// Create Login Challenge
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct CreateLoginChallengeRequest {
@@ -454,6 +472,15 @@ pub struct SsoLoginInitRequest {
 pub struct SsoLoginInitResponse {
     #[serde(rename = "ssoRedirectUrl")]
     pub sso_redirect_url: String,
+}
+
+/// Create Secrets Import Session
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct CreateSecretsImportSessionResponse {
+    #[serde(rename = "publicKey")]
+    pub public_key: String,
+    #[serde(rename = "protectedHeader")]
+    pub protected_header: serde_json::Value,
 }
 
 /// Exchange Access Token
