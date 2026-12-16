@@ -77,6 +77,15 @@ impl DelegatedPoliciesClient {
             .await
     }
 
+    /// Deprecated: use `delete_policy_init` instead.
+    #[deprecated(note = "use `delete_policy_init` instead")]
+    pub async fn archive_policy_init(
+        &self,
+        policy_id: String,
+    ) -> Result<crate::signer::UserActionChallenge, crate::error::Error> {
+        self.delete_policy_init(policy_id).await
+    }
+
     /// Finishes delegated signing for deletePolicy: submits the signed challenge
     /// and issues the request.
     pub async fn delete_policy_complete(
@@ -97,6 +106,18 @@ impl DelegatedPoliciesClient {
                 None,
                 &user_action,
             )
+            .await
+    }
+
+    /// Deprecated: use `delete_policy_complete` instead.
+    #[deprecated(note = "use `delete_policy_complete` instead")]
+    pub async fn archive_policy_complete(
+        &self,
+        policy_id: String,
+        challenge_identifier: String,
+        assertion: crate::signer::CredentialAssertion,
+    ) -> Result<serde_json::Value, crate::error::Error> {
+        self.delete_policy_complete(policy_id, challenge_identifier, assertion)
             .await
     }
 

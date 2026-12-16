@@ -126,6 +126,16 @@ impl PermissionsClient {
             .await
     }
 
+    /// Deprecated: use `assign_permission` instead.
+    #[deprecated(note = "use `assign_permission` instead")]
+    pub async fn create_assignment(
+        &self,
+        permission_id: String,
+        body: AssignPermissionRequest,
+    ) -> Result<AssignPermissionResponse, crate::error::Error> {
+        self.assign_permission(permission_id, body).await
+    }
+
     /// Lists all permissions (roles) in the organization.
     pub async fn list_permissions(
         &self,
@@ -180,6 +190,18 @@ impl PermissionsClient {
         let body = serde_json::to_value(&body)?;
         self.client
             .request_no_content(reqwest::Method::DELETE, &path, Some(&body), true)
+            .await
+    }
+
+    /// Deprecated: use `revoke_permission` instead.
+    #[deprecated(note = "use `revoke_permission` instead")]
+    pub async fn delete_assignment(
+        &self,
+        permission_id: String,
+        assignment_id: String,
+        body: RevokePermissionRequest,
+    ) -> Result<(), crate::error::Error> {
+        self.revoke_permission(permission_id, assignment_id, body)
             .await
     }
 }

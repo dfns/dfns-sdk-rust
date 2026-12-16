@@ -24,6 +24,7 @@ ignore:
   - "src/swaps/**"
   - "src/tenant/**"
   - "src/vaults/**"
+  - "src/verified_assets/**"
   - "src/wallets/**"
   - "src/webhooks/**"
   - "src/types.rs"

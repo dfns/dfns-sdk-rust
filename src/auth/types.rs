@@ -78,6 +78,8 @@ pub struct GetAuditLogResponse {
     pub id: serde_json::Value,
     #[serde(rename = "action")]
     pub action: String,
+    #[serde(rename = "payloadRedacted")]
+    pub payload_redacted: bool,
     #[serde(rename = "actionToken")]
     pub action_token: String,
     #[serde(rename = "userId")]
@@ -219,6 +221,24 @@ pub struct CreateCredentialWithCodeResponse {
     pub relying_party_id: String,
     #[serde(rename = "origin")]
     pub origin: String,
+}
+
+/// Release Password Protected Key
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct ReleasePasswordProtectedKeyRequest {
+    #[serde(rename = "challengeIdentifier")]
+    pub challenge_identifier: String,
+    #[serde(rename = "proofs")]
+    pub proofs: Vec<serde_json::Value>,
+}
+
+/// Release Password Protected Key
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct ReleasePasswordProtectedKeyResponse {
+    #[serde(rename = "credId")]
+    pub cred_id: String,
+    #[serde(rename = "encryptedPrivateKey")]
+    pub encrypted_private_key: String,
 }
 
 /// Create Login Challenge
@@ -456,6 +476,15 @@ pub struct SsoLoginInitResponse {
     pub sso_redirect_url: String,
 }
 
+/// Create Secrets Import Session
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct CreateSecretsImportSessionResponse {
+    #[serde(rename = "publicKey")]
+    pub public_key: String,
+    #[serde(rename = "protectedHeader")]
+    pub protected_header: serde_json::Value,
+}
+
 /// Exchange Access Token
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct ExchangeAccessTokenRequest {
@@ -513,6 +542,12 @@ pub struct CreatePersonalAccessTokenResponse {
     pub access_token: String,
     #[serde(rename = "dateCreated")]
     pub date_created: String,
+    #[serde(
+        rename = "dateExpires",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub date_expires: Option<String>,
     #[serde(rename = "credId")]
     pub cred_id: String,
     #[serde(rename = "isActive")]
@@ -544,6 +579,12 @@ pub struct GetPersonalAccessTokenResponse {
     pub access_token: Option<String>,
     #[serde(rename = "dateCreated")]
     pub date_created: String,
+    #[serde(
+        rename = "dateExpires",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub date_expires: Option<String>,
     #[serde(rename = "credId")]
     pub cred_id: String,
     #[serde(rename = "isActive")]
@@ -588,6 +629,12 @@ pub struct UpdatePersonalAccessTokenResponse {
     pub access_token: Option<String>,
     #[serde(rename = "dateCreated")]
     pub date_created: String,
+    #[serde(
+        rename = "dateExpires",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub date_expires: Option<String>,
     #[serde(rename = "credId")]
     pub cred_id: String,
     #[serde(rename = "isActive")]
@@ -619,6 +666,12 @@ pub struct DeletePersonalAccessTokenResponse {
     pub access_token: Option<String>,
     #[serde(rename = "dateCreated")]
     pub date_created: String,
+    #[serde(
+        rename = "dateExpires",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub date_expires: Option<String>,
     #[serde(rename = "credId")]
     pub cred_id: String,
     #[serde(rename = "isActive")]
@@ -650,6 +703,12 @@ pub struct ActivatePersonalAccessTokenResponse {
     pub access_token: Option<String>,
     #[serde(rename = "dateCreated")]
     pub date_created: String,
+    #[serde(
+        rename = "dateExpires",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub date_expires: Option<String>,
     #[serde(rename = "credId")]
     pub cred_id: String,
     #[serde(rename = "isActive")]
@@ -681,6 +740,12 @@ pub struct DeactivatePersonalAccessTokenResponse {
     pub access_token: Option<String>,
     #[serde(rename = "dateCreated")]
     pub date_created: String,
+    #[serde(
+        rename = "dateExpires",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub date_expires: Option<String>,
     #[serde(rename = "credId")]
     pub cred_id: String,
     #[serde(rename = "isActive")]
@@ -1659,6 +1724,10 @@ pub struct RemoveUserGroupMembersRequest {
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct RemoveUserGroupMembersResponse {}
 
+/// Deprecated: use `DeleteCredentialResponse` instead.
+#[deprecated(note = "use `DeleteCredentialResponse` instead")]
+pub type ArchiveCredentialResponse = DeleteCredentialResponse;
+
 /// Deprecated: use `LoginRequest` instead.
 #[deprecated(note = "use `LoginRequest` instead")]
 pub type CompleteUserLoginRequest = LoginRequest;
@@ -1695,6 +1764,10 @@ pub type InitiateSsoLoginRequest = SsoLoginInitRequest;
 #[deprecated(note = "use `SsoLoginInitResponse` instead")]
 pub type InitiateSsoLoginResponse = SsoLoginInitResponse;
 
+/// Deprecated: use `DeletePersonalAccessTokenResponse` instead.
+#[deprecated(note = "use `DeletePersonalAccessTokenResponse` instead")]
+pub type ArchivePersonalAccessTokenResponse = DeletePersonalAccessTokenResponse;
+
 /// Deprecated: use `RecoverRequest` instead.
 #[deprecated(note = "use `RecoverRequest` instead")]
 pub type RecoverUserRequest = RecoverRequest;
@@ -1726,3 +1799,15 @@ pub type CompleteEndUserRegistrationWithWalletsRequest = RegisterEndUserRequest;
 /// Deprecated: use `RegisterEndUserResponse` instead.
 #[deprecated(note = "use `RegisterEndUserResponse` instead")]
 pub type CompleteEndUserRegistrationWithWalletsResponse = RegisterEndUserResponse;
+
+/// Deprecated: use `DeleteServiceAccountResponse` instead.
+#[deprecated(note = "use `DeleteServiceAccountResponse` instead")]
+pub type ArchiveServiceAccountResponse = DeleteServiceAccountResponse;
+
+/// Deprecated: use `DeleteServiceAccountQuery` instead.
+#[deprecated(note = "use `DeleteServiceAccountQuery` instead")]
+pub type ArchiveServiceAccountQuery = DeleteServiceAccountQuery;
+
+/// Deprecated: use `DeleteUserResponse` instead.
+#[deprecated(note = "use `DeleteUserResponse` instead")]
+pub type ArchiveUserResponse = DeleteUserResponse;

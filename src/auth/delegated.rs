@@ -211,6 +211,15 @@ impl DelegatedAuthClient {
             .await
     }
 
+    /// Deprecated: use `delete_credential_init` instead.
+    #[deprecated(note = "use `delete_credential_init` instead")]
+    pub async fn archive_credential_init(
+        &self,
+        credential_uuid: String,
+    ) -> Result<crate::signer::UserActionChallenge, crate::error::Error> {
+        self.delete_credential_init(credential_uuid).await
+    }
+
     /// Finishes delegated signing for deleteCredential: submits the signed challenge
     /// and issues the request.
     pub async fn delete_credential_complete(
@@ -234,6 +243,18 @@ impl DelegatedAuthClient {
                 None,
                 &user_action,
             )
+            .await
+    }
+
+    /// Deprecated: use `delete_credential_complete` instead.
+    #[deprecated(note = "use `delete_credential_complete` instead")]
+    pub async fn archive_credential_complete(
+        &self,
+        credential_uuid: String,
+        challenge_identifier: String,
+        assertion: crate::signer::CredentialAssertion,
+    ) -> Result<DeleteCredentialResponse, crate::error::Error> {
+        self.delete_credential_complete(credential_uuid, challenge_identifier, assertion)
             .await
     }
 
@@ -337,6 +358,26 @@ impl DelegatedAuthClient {
         let body = serde_json::to_value(&body)?;
         self.client
             .request::<CreateCredentialWithCodeResponse>(
+                reqwest::Method::POST,
+                &path,
+                Some(&body),
+                false,
+            )
+            .await
+    }
+
+    /// Returns the encrypted private key of a version 2 password-protected key against a proof of the password, to sign a login or a user action challenge.
+    ///
+    /// Each proof is `HMAC-SHA256(passwordVerifier, challengeIdentifier)`, where `passwordVerifier` is derived from the password and the `salt` returned in the challenge, sealed in a secrets import session (Create Secrets Import Session).
+    ///
+    pub async fn release_password_protected_key(
+        &self,
+        body: ReleasePasswordProtectedKeyRequest,
+    ) -> Result<ReleasePasswordProtectedKeyResponse, crate::error::Error> {
+        let path = String::from("/auth/credentials/ppk/release");
+        let body = serde_json::to_value(&body)?;
+        self.client
+            .request::<ReleasePasswordProtectedKeyResponse>(
                 reqwest::Method::POST,
                 &path,
                 Some(&body),
@@ -569,6 +610,24 @@ impl DelegatedAuthClient {
         self.sso_login_init(body).await
     }
 
+    /// Starts a session to import secrets, that will be encrypted in-transit. Authentication is optional.
+    ///
+    /// With a valid access token, the session is bound to its user, and its secrets are accepted where that user sends sealed secrets, such as org or tenant settings. Without a token, or with an invalid or expired one, the session is bound to no user (`bindings.userId` is `null`).
+    ///
+    pub async fn create_secrets_import_session(
+        &self,
+    ) -> Result<CreateSecretsImportSessionResponse, crate::error::Error> {
+        let path = String::from("/auth/secrets/import-sessions");
+        self.client
+            .request::<CreateSecretsImportSessionResponse>(
+                reqwest::Method::POST,
+                &path,
+                None,
+                false,
+            )
+            .await
+    }
+
     /// Only for TenantUsers - Exchanges the current user access token, for an org-bound or tenant-bound token. The user must have access to the target org / tenant. The new access token expiration won't exceed the current token's one.
     pub async fn exchange_access_token(
         &self,
@@ -695,6 +754,15 @@ impl DelegatedAuthClient {
             .await
     }
 
+    /// Deprecated: use `delete_personal_access_token_init` instead.
+    #[deprecated(note = "use `delete_personal_access_token_init` instead")]
+    pub async fn archive_personal_access_token_init(
+        &self,
+        token_id: String,
+    ) -> Result<crate::signer::UserActionChallenge, crate::error::Error> {
+        self.delete_personal_access_token_init(token_id).await
+    }
+
     /// Finishes delegated signing for deletePersonalAccessToken: submits the signed challenge
     /// and issues the request.
     pub async fn delete_personal_access_token_complete(
@@ -715,6 +783,18 @@ impl DelegatedAuthClient {
                 None,
                 &user_action,
             )
+            .await
+    }
+
+    /// Deprecated: use `delete_personal_access_token_complete` instead.
+    #[deprecated(note = "use `delete_personal_access_token_complete` instead")]
+    pub async fn archive_personal_access_token_complete(
+        &self,
+        token_id: String,
+        challenge_identifier: String,
+        assertion: crate::signer::CredentialAssertion,
+    ) -> Result<DeletePersonalAccessTokenResponse, crate::error::Error> {
+        self.delete_personal_access_token_complete(token_id, challenge_identifier, assertion)
             .await
     }
 
@@ -1167,6 +1247,17 @@ impl DelegatedAuthClient {
             .await
     }
 
+    /// Deprecated: use `delete_service_account_init` instead.
+    #[deprecated(note = "use `delete_service_account_init` instead")]
+    pub async fn archive_service_account_init(
+        &self,
+        service_account_id: String,
+        query: Option<DeleteServiceAccountQuery>,
+    ) -> Result<crate::signer::UserActionChallenge, crate::error::Error> {
+        self.delete_service_account_init(service_account_id, query)
+            .await
+    }
+
     /// Finishes delegated signing for deleteServiceAccount: submits the signed challenge
     /// and issues the request.
     pub async fn delete_service_account_complete(
@@ -1202,6 +1293,24 @@ impl DelegatedAuthClient {
                 &user_action,
             )
             .await
+    }
+
+    /// Deprecated: use `delete_service_account_complete` instead.
+    #[deprecated(note = "use `delete_service_account_complete` instead")]
+    pub async fn archive_service_account_complete(
+        &self,
+        service_account_id: String,
+        query: Option<DeleteServiceAccountQuery>,
+        challenge_identifier: String,
+        assertion: crate::signer::CredentialAssertion,
+    ) -> Result<DeleteServiceAccountResponse, crate::error::Error> {
+        self.delete_service_account_complete(
+            service_account_id,
+            query,
+            challenge_identifier,
+            assertion,
+        )
+        .await
     }
 
     /// Starts delegated signing for activateServiceAccount: returns the challenge to sign.
@@ -1501,6 +1610,15 @@ impl DelegatedAuthClient {
             .await
     }
 
+    /// Deprecated: use `delete_user_init` instead.
+    #[deprecated(note = "use `delete_user_init` instead")]
+    pub async fn archive_user_init(
+        &self,
+        user_id: String,
+    ) -> Result<crate::signer::UserActionChallenge, crate::error::Error> {
+        self.delete_user_init(user_id).await
+    }
+
     /// Finishes delegated signing for deleteUser: submits the signed challenge
     /// and issues the request.
     pub async fn delete_user_complete(
@@ -1521,6 +1639,18 @@ impl DelegatedAuthClient {
                 None,
                 &user_action,
             )
+            .await
+    }
+
+    /// Deprecated: use `delete_user_complete` instead.
+    #[deprecated(note = "use `delete_user_complete` instead")]
+    pub async fn archive_user_complete(
+        &self,
+        user_id: String,
+        challenge_identifier: String,
+        assertion: crate::signer::CredentialAssertion,
+    ) -> Result<DeleteUserResponse, crate::error::Error> {
+        self.delete_user_complete(user_id, challenge_identifier, assertion)
             .await
     }
 

@@ -203,6 +203,16 @@ impl DelegatedPermissionsClient {
             .await
     }
 
+    /// Deprecated: use `assign_permission_init` instead.
+    #[deprecated(note = "use `assign_permission_init` instead")]
+    pub async fn create_assignment_init(
+        &self,
+        permission_id: String,
+        body: AssignPermissionRequest,
+    ) -> Result<crate::signer::UserActionChallenge, crate::error::Error> {
+        self.assign_permission_init(permission_id, body).await
+    }
+
     /// Finishes delegated signing for assignPermission: submits the signed challenge
     /// and issues the request.
     pub async fn assign_permission_complete(
@@ -228,6 +238,19 @@ impl DelegatedPermissionsClient {
                 Some(&body),
                 &user_action,
             )
+            .await
+    }
+
+    /// Deprecated: use `assign_permission_complete` instead.
+    #[deprecated(note = "use `assign_permission_complete` instead")]
+    pub async fn create_assignment_complete(
+        &self,
+        permission_id: String,
+        body: AssignPermissionRequest,
+        challenge_identifier: String,
+        assertion: crate::signer::CredentialAssertion,
+    ) -> Result<AssignPermissionResponse, crate::error::Error> {
+        self.assign_permission_complete(permission_id, body, challenge_identifier, assertion)
             .await
     }
 
@@ -314,6 +337,18 @@ impl DelegatedPermissionsClient {
             .await
     }
 
+    /// Deprecated: use `revoke_permission_init` instead.
+    #[deprecated(note = "use `revoke_permission_init` instead")]
+    pub async fn delete_assignment_init(
+        &self,
+        permission_id: String,
+        assignment_id: String,
+        body: RevokePermissionRequest,
+    ) -> Result<crate::signer::UserActionChallenge, crate::error::Error> {
+        self.revoke_permission_init(permission_id, assignment_id, body)
+            .await
+    }
+
     /// Finishes delegated signing for revokePermission: submits the signed challenge
     /// and issues the request.
     pub async fn revoke_permission_complete(
@@ -342,5 +377,25 @@ impl DelegatedPermissionsClient {
                 &user_action,
             )
             .await
+    }
+
+    /// Deprecated: use `revoke_permission_complete` instead.
+    #[deprecated(note = "use `revoke_permission_complete` instead")]
+    pub async fn delete_assignment_complete(
+        &self,
+        permission_id: String,
+        assignment_id: String,
+        body: RevokePermissionRequest,
+        challenge_identifier: String,
+        assertion: crate::signer::CredentialAssertion,
+    ) -> Result<(), crate::error::Error> {
+        self.revoke_permission_complete(
+            permission_id,
+            assignment_id,
+            body,
+            challenge_identifier,
+            assertion,
+        )
+        .await
     }
 }

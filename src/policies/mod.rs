@@ -52,6 +52,15 @@ impl PoliciesClient {
             .await
     }
 
+    /// Deprecated: use `delete_policy` instead.
+    #[deprecated(note = "use `delete_policy` instead")]
+    pub async fn archive_policy(
+        &self,
+        policy_id: String,
+    ) -> Result<serde_json::Value, crate::error::Error> {
+        self.delete_policy(policy_id).await
+    }
+
     /// Approve or Reject an Approval request.
     pub async fn create_approval_decision(
         &self,

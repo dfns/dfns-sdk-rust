@@ -68,6 +68,15 @@ impl SwapsClient {
             .await
     }
 
+    /// Deprecated: use `request_swap_quote` instead.
+    #[deprecated(note = "use `request_swap_quote` instead")]
+    pub async fn create_swap_quote(
+        &self,
+        body: RequestSwapQuoteRequest,
+    ) -> Result<RequestSwapQuoteResponse, crate::error::Error> {
+        self.request_swap_quote(body).await
+    }
+
     /// Get details of a specific swap by its ID
     pub async fn get_swap(&self, swap_id: String) -> Result<GetSwapResponse, crate::error::Error> {
         let path = format!("/swaps/{}", urlencoding::encode(&swap_id));

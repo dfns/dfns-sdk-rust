@@ -21,6 +21,7 @@ pub mod staking;
 pub mod swaps;
 pub mod tenant;
 pub mod vaults;
+pub mod verified_assets;
 pub mod wallets;
 pub mod webhooks;
 
@@ -46,6 +47,7 @@ pub struct DfnsClient {
     pub swaps: swaps::SwapsClient,
     pub tenant: tenant::TenantClient,
     pub vaults: vaults::VaultsClient,
+    pub verified_assets: verified_assets::VerifiedAssetsClient,
     pub wallets: wallets::WalletsClient,
     pub webhooks: webhooks::WebhooksClient,
 }
@@ -70,6 +72,7 @@ impl DfnsClient {
             swaps: swaps::SwapsClient::new(client.clone()),
             tenant: tenant::TenantClient::new(client.clone()),
             vaults: vaults::VaultsClient::new(client.clone()),
+            verified_assets: verified_assets::VerifiedAssetsClient::new(client.clone()),
             wallets: wallets::WalletsClient::new(client.clone()),
             webhooks: webhooks::WebhooksClient::new(client.clone()),
         })
@@ -95,6 +98,7 @@ pub struct DfnsDelegatedClient {
     pub swaps: swaps::delegated::DelegatedSwapsClient,
     pub tenant: tenant::delegated::DelegatedTenantClient,
     pub vaults: vaults::delegated::DelegatedVaultsClient,
+    pub verified_assets: verified_assets::delegated::DelegatedVerifiedAssetsClient,
     pub wallets: wallets::delegated::DelegatedWalletsClient,
     pub webhooks: webhooks::delegated::DelegatedWebhooksClient,
 }
@@ -121,6 +125,9 @@ impl DfnsDelegatedClient {
             swaps: swaps::delegated::DelegatedSwapsClient::new(client.clone()),
             tenant: tenant::delegated::DelegatedTenantClient::new(client.clone()),
             vaults: vaults::delegated::DelegatedVaultsClient::new(client.clone()),
+            verified_assets: verified_assets::delegated::DelegatedVerifiedAssetsClient::new(
+                client.clone(),
+            ),
             wallets: wallets::delegated::DelegatedWalletsClient::new(client.clone()),
             webhooks: webhooks::delegated::DelegatedWebhooksClient::new(client.clone()),
         })
