@@ -315,6 +315,17 @@ impl DelegatedWalletsClient {
             .await
     }
 
+    /// Deprecated: use `sign_and_broadcast_transaction_init` instead.
+    #[deprecated(note = "use `sign_and_broadcast_transaction_init` instead")]
+    pub async fn broadcast_transaction_init(
+        &self,
+        wallet_id: String,
+        body: SignAndBroadcastTransactionRequest,
+    ) -> Result<crate::signer::UserActionChallenge, crate::error::Error> {
+        self.sign_and_broadcast_transaction_init(wallet_id, body)
+            .await
+    }
+
     /// Finishes delegated signing for signAndBroadcastTransaction: submits the signed challenge
     /// and issues the request.
     pub async fn sign_and_broadcast_transaction_complete(
@@ -338,6 +349,24 @@ impl DelegatedWalletsClient {
                 &user_action,
             )
             .await
+    }
+
+    /// Deprecated: use `sign_and_broadcast_transaction_complete` instead.
+    #[deprecated(note = "use `sign_and_broadcast_transaction_complete` instead")]
+    pub async fn broadcast_transaction_complete(
+        &self,
+        wallet_id: String,
+        body: SignAndBroadcastTransactionRequest,
+        challenge_identifier: String,
+        assertion: crate::signer::CredentialAssertion,
+    ) -> Result<SignAndBroadcastTransactionResponse, crate::error::Error> {
+        self.sign_and_broadcast_transaction_complete(
+            wallet_id,
+            body,
+            challenge_identifier,
+            assertion,
+        )
+        .await
     }
 
     /// Starts delegated signing for cancelTransaction: returns the challenge to sign.

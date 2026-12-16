@@ -84,6 +84,15 @@ impl PayoutsClient {
             .await
     }
 
+    /// Deprecated: use `request_payout_quote` instead.
+    #[deprecated(note = "use `request_payout_quote` instead")]
+    pub async fn create_payout_quote(
+        &self,
+        body: RequestPayoutQuoteRequest,
+    ) -> Result<RequestPayoutQuoteResponse, crate::error::Error> {
+        self.request_payout_quote(body).await
+    }
+
     /// Retrieve the current status of a payout by its ID.
     pub async fn get_payout(
         &self,

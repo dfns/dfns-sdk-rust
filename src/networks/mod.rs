@@ -41,6 +41,15 @@ impl NetworksClient {
             .await
     }
 
+    /// Deprecated: use `estimate_fees` instead.
+    #[deprecated(note = "use `estimate_fees` instead")]
+    pub async fn get_fees(
+        &self,
+        query: Option<EstimateFeesQuery>,
+    ) -> Result<serde_json::Value, crate::error::Error> {
+        self.estimate_fees(query).await
+    }
+
     /// Call a read-only function on a smart contract. In Solidity, these are functions with the state mutability set to `view`.
     ///
     ///   <Note>

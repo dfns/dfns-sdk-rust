@@ -193,3 +193,11 @@ pub struct GetSwapQuoteResponse {
     #[serde(rename = "requester")]
     pub requester: crate::types::Requester,
 }
+
+/// Deprecated: use `RequestSwapQuoteRequest` instead.
+#[deprecated(note = "use `RequestSwapQuoteRequest` instead")]
+pub type CreateSwapQuoteRequest = RequestSwapQuoteRequest;
+
+/// Deprecated: use `RequestSwapQuoteResponse` instead.
+#[deprecated(note = "use `RequestSwapQuoteResponse` instead")]
+pub type CreateSwapQuoteResponse = RequestSwapQuoteResponse;

@@ -149,3 +149,7 @@ pub struct ReindexTransactionResponse {
     #[serde(rename = "success")]
     pub success: String,
 }
+
+/// Deprecated: use `EstimateFeesQuery` instead.
+#[deprecated(note = "use `EstimateFeesQuery` instead")]
+pub type GetFeesQuery = EstimateFeesQuery;

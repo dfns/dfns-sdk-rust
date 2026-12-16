@@ -59,3 +59,11 @@ pub type CreatePayoutActionRequest = serde_json::Value;
 /// Create Payout Action
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct CreatePayoutActionResponse {}
+
+/// Deprecated: use `RequestPayoutQuoteRequest` instead.
+#[deprecated(note = "use `RequestPayoutQuoteRequest` instead")]
+pub type CreatePayoutQuoteRequest = RequestPayoutQuoteRequest;
+
+/// Deprecated: use `RequestPayoutQuoteResponse` instead.
+#[deprecated(note = "use `RequestPayoutQuoteResponse` instead")]
+pub type CreatePayoutQuoteResponse = RequestPayoutQuoteResponse;

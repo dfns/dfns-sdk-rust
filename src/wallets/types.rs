@@ -1646,6 +1646,14 @@ pub struct ListOrgWalletHistoryQuery {
     pub end_time: String,
 }
 
+/// Deprecated: use `SignAndBroadcastTransactionRequest` instead.
+#[deprecated(note = "use `SignAndBroadcastTransactionRequest` instead")]
+pub type BroadcastTransactionRequest = SignAndBroadcastTransactionRequest;
+
+/// Deprecated: use `SignAndBroadcastTransactionResponse` instead.
+#[deprecated(note = "use `SignAndBroadcastTransactionResponse` instead")]
+pub type BroadcastTransactionResponse = SignAndBroadcastTransactionResponse;
+
 /// Deprecated: use `CantonLedgerApiProxyRequest` instead.
 #[deprecated(note = "use `CantonLedgerApiProxyRequest` instead")]
 pub type ProxyARequestToTheCantonLedgerApiRequest = CantonLedgerApiProxyRequest;

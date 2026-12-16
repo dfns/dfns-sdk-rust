@@ -164,6 +164,15 @@ impl AuthClient {
             .await
     }
 
+    /// Deprecated: use `delete_credential` instead.
+    #[deprecated(note = "use `delete_credential` instead")]
+    pub async fn archive_credential(
+        &self,
+        credential_uuid: String,
+    ) -> Result<DeleteCredentialResponse, crate::error::Error> {
+        self.delete_credential(credential_uuid).await
+    }
+
     /// Deactivates a credential that was previously active. If the credential is already deactivated no action is taken.
     pub async fn deactivate_credential(
         &self,
@@ -221,6 +230,26 @@ impl AuthClient {
         let body = serde_json::to_value(&body)?;
         self.client
             .request::<CreateCredentialWithCodeResponse>(
+                reqwest::Method::POST,
+                &path,
+                Some(&body),
+                false,
+            )
+            .await
+    }
+
+    /// Returns the encrypted private key of a version 2 password-protected key against a proof of the password, to sign a login or a user action challenge.
+    ///
+    /// Each proof is `HMAC-SHA256(passwordVerifier, challengeIdentifier)`, where `passwordVerifier` is derived from the password and the `salt` returned in the challenge, sealed in a secrets import session (Create Secrets Import Session).
+    ///
+    pub async fn release_password_protected_key(
+        &self,
+        body: ReleasePasswordProtectedKeyRequest,
+    ) -> Result<ReleasePasswordProtectedKeyResponse, crate::error::Error> {
+        let path = String::from("/auth/credentials/ppk/release");
+        let body = serde_json::to_value(&body)?;
+        self.client
+            .request::<ReleasePasswordProtectedKeyResponse>(
                 reqwest::Method::POST,
                 &path,
                 Some(&body),
@@ -431,6 +460,24 @@ impl AuthClient {
         self.sso_login_init(body).await
     }
 
+    /// Starts a session to import secrets, that will be encrypted in-transit. Authentication is optional.
+    ///
+    /// With a valid access token, the session is bound to its user, and its secrets are accepted where that user sends sealed secrets, such as org or tenant settings. Without a token, or with an invalid or expired one, the session is bound to no user (`bindings.userId` is `null`).
+    ///
+    pub async fn create_secrets_import_session(
+        &self,
+    ) -> Result<CreateSecretsImportSessionResponse, crate::error::Error> {
+        let path = String::from("/auth/secrets/import-sessions");
+        self.client
+            .request::<CreateSecretsImportSessionResponse>(
+                reqwest::Method::POST,
+                &path,
+                None,
+                false,
+            )
+            .await
+    }
+
     /// Only for TenantUsers - Exchanges the current user access token, for an org-bound or tenant-bound token. The user must have access to the target org / tenant. The new access token expiration won't exceed the current token's one.
     pub async fn exchange_access_token(
         &self,
@@ -518,6 +565,15 @@ impl AuthClient {
                 true,
             )
             .await
+    }
+
+    /// Deprecated: use `delete_personal_access_token` instead.
+    #[deprecated(note = "use `delete_personal_access_token` instead")]
+    pub async fn archive_personal_access_token(
+        &self,
+        token_id: String,
+    ) -> Result<DeletePersonalAccessTokenResponse, crate::error::Error> {
+        self.delete_personal_access_token(token_id).await
     }
 
     /// Activate a specific Personal Access Token.
@@ -842,6 +898,16 @@ impl AuthClient {
             .await
     }
 
+    /// Deprecated: use `delete_service_account` instead.
+    #[deprecated(note = "use `delete_service_account` instead")]
+    pub async fn archive_service_account(
+        &self,
+        service_account_id: String,
+        query: Option<DeleteServiceAccountQuery>,
+    ) -> Result<DeleteServiceAccountResponse, crate::error::Error> {
+        self.delete_service_account(service_account_id, query).await
+    }
+
     /// Re-activate a previously deactivated Service Account. New Service Accounts are active as soon as they are created, so this is only needed after a Service Account has been deactivated.
     pub async fn activate_service_account(
         &self,
@@ -967,6 +1033,15 @@ impl AuthClient {
         self.client
             .request::<DeleteUserResponse>(reqwest::Method::DELETE, &path, None, true)
             .await
+    }
+
+    /// Deprecated: use `delete_user` instead.
+    #[deprecated(note = "use `delete_user` instead")]
+    pub async fn archive_user(
+        &self,
+        user_id: String,
+    ) -> Result<DeleteUserResponse, crate::error::Error> {
+        self.delete_user(user_id).await
     }
 
     /// List all Users in your organization.

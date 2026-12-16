@@ -224,6 +224,16 @@ impl WalletsClient {
             .await
     }
 
+    /// Deprecated: use `sign_and_broadcast_transaction` instead.
+    #[deprecated(note = "use `sign_and_broadcast_transaction` instead")]
+    pub async fn broadcast_transaction(
+        &self,
+        wallet_id: String,
+        body: SignAndBroadcastTransactionRequest,
+    ) -> Result<SignAndBroadcastTransactionResponse, crate::error::Error> {
+        self.sign_and_broadcast_transaction(wallet_id, body).await
+    }
+
     /// Cancels an EVM transaction by creating a replacement transaction with the same nonce. The new transaction sends 0 value to the same address, effectively nullifying the original transaction.
     ///   
     ///   This endpoint works for:

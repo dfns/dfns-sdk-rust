@@ -1024,6 +1024,25 @@ pub struct Requester {
     pub token_id: Option<String>,
 }
 
+/// Token registered by the org as verified.
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct VerifiedAsset {
+    #[serde(rename = "id")]
+    pub id: String,
+    #[serde(rename = "network")]
+    pub network: crate::types::Network,
+    #[serde(rename = "tid")]
+    pub tid: String,
+    #[serde(rename = "address", default, skip_serializing_if = "Option::is_none")]
+    pub address: Option<String>,
+    #[serde(rename = "name")]
+    pub name: String,
+    #[serde(rename = "symbol", default, skip_serializing_if = "Option::is_none")]
+    pub symbol: Option<String>,
+    #[serde(rename = "dateCreated")]
+    pub date_created: String,
+}
+
 /// Request to release quarantined funds into the available balance. Executed immediately unless a policy requires approval, in which case it stays Pending until the approval resolves.
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct VaultReleaseQuarantineRequest {
@@ -1852,6 +1871,12 @@ pub struct PersonalAccessToken {
     pub access_token: Option<String>,
     #[serde(rename = "dateCreated")]
     pub date_created: String,
+    #[serde(
+        rename = "dateExpires",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub date_expires: Option<String>,
     #[serde(rename = "credId")]
     pub cred_id: String,
     #[serde(rename = "isActive")]
@@ -1900,6 +1925,8 @@ pub struct AuditLog {
     pub id: serde_json::Value,
     #[serde(rename = "action")]
     pub action: String,
+    #[serde(rename = "payloadRedacted")]
+    pub payload_redacted: bool,
     #[serde(rename = "actionToken")]
     pub action_token: String,
     #[serde(rename = "userId")]

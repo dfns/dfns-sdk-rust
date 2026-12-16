@@ -215,3 +215,15 @@ pub type ListPermissionAssignmentsResponse = ListAssignmentsResponse;
 /// Deprecated: use `ListAssignmentsQuery` instead.
 #[deprecated(note = "use `ListAssignmentsQuery` instead")]
 pub type ListPermissionAssignmentsQuery = ListAssignmentsQuery;
+
+/// Deprecated: use `AssignPermissionRequest` instead.
+#[deprecated(note = "use `AssignPermissionRequest` instead")]
+pub type CreateAssignmentRequest = AssignPermissionRequest;
+
+/// Deprecated: use `AssignPermissionResponse` instead.
+#[deprecated(note = "use `AssignPermissionResponse` instead")]
+pub type CreateAssignmentResponse = AssignPermissionResponse;
+
+/// Deprecated: use `RevokePermissionRequest` instead.
+#[deprecated(note = "use `RevokePermissionRequest` instead")]
+pub type DeleteAssignmentRequest = RevokePermissionRequest;
