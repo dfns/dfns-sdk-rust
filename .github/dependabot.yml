@@ -1,0 +1,17 @@
+version: 2
+
+updates:
+  # GitHub Actions only: keeps the SHA-pinned actions current, in one grouped PR per week.
+  # Cargo is left out on purpose. Dependabot security updates read the GitHub Advisory Database,
+  # which misses most RustSec advisories, and its version updates ignore the MSRV. Crates are
+  # handled by the Security Updates workflow (cargo audit), and sec-scan stays the gate.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "ci"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
